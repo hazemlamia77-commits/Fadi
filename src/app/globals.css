@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #d4af37;
+  --gold-soft: rgba(212, 175, 55, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink text-neutral-200 font-sans antialiased;
+  background-color: #0a0a0b;
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.35);
+  color: #fff;
+}
+
+/* ── Scrollbars ─────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0c0c0e;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b2b31;
+  border-radius: 8px;
+  border: 2px solid #0c0c0e;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .gold-text {
+    background: linear-gradient(120deg, #f6e7b4 0%, #d4af37 35%, #f9e38f 55%, #b8942a 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gold-border {
+    border: 1px solid rgba(212, 175, 55, 0.32);
+  }
+
+  .gold-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-b from-gold-400 to-gold-600 px-7 py-3.5 text-sm font-bold text-ink-950 transition-all duration-300;
+    box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.55);
+  }
+  .gold-btn:hover {
+    @apply from-gold-300 to-gold-500;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px -12px rgba(212, 175, 55, 0.7);
+  }
+
+  .ghost-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-600 bg-white/5 px-7 py-3.5 text-sm font-bold text-neutral-100 backdrop-blur transition-all duration-300;
+  }
+  .ghost-btn:hover {
+    @apply border-gold/60 text-gold;
+    transform: translateY(-2px);
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink-600/80 bg-ink-850;
+    box-shadow: 0 24px 60px -32px rgba(0, 0, 0, 0.85);
+  }
+
+  .chip {
+    @apply inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-ink-600 bg-ink-800/80 px-3.5 py-2 text-xs font-medium text-neutral-300 transition-all duration-200 select-none;
+  }
+  .chip:hover {
+    @apply border-gold/50 text-gold;
+  }
+  .chip-active {
+    @apply border-gold bg-gold/15 text-gold;
+    box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.25);
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-ink-600 bg-ink-800 px-4 py-3 text-sm text-neutral-100 placeholder-neutral-500 outline-none transition-colors;
+  }
+  .field:focus {
+    @apply border-gold/70;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-bold text-neutral-400;
+  }
+
+  .section-kicker {
+    @apply mb-3 inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-gold uppercase;
+  }
+}
+
+/* ── Dual range slider ──────────────────────────────────── */
+.range-track {
+  @apply relative h-1.5 rounded-full bg-ink-600;
+}
+.range-input {
+  @apply pointer-events-none absolute inset-x-0 top-1/2 h-1.5 w-full -translate-y-1/2 appearance-none bg-transparent;
+}
+.range-input::-webkit-slider-thumb {
+  @apply pointer-events-auto h-4 w-4 appearance-none rounded-full border-2 border-ink-950 bg-gold;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+  cursor: grab;
+}
+.range-input::-moz-range-thumb {
+  @apply pointer-events-auto h-4 w-4 appearance-none rounded-full border-2 border-ink-950 bg-gold;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+  cursor: grab;
+  border: none;
+}
+
+/* ── Reveal on scroll ───────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── CRM tweaks ─────────────────────────────────────────── */
+.crm-card {
+  @apply rounded-2xl border border-ink-600/80 bg-ink-850 p-5;
+}
+.crm-table {
+  @apply w-full text-sm;
+}
+.crm-table th {
+  @apply border-b border-ink-600 px-4 py-3 text-start text-xs font-bold tracking-wider text-neutral-500 uppercase;
+}
+.crm-table td {
+  @apply border-b border-ink-700 px-4 py-3.5 text-neutral-200;
+}
+.crm-table tbody tr {
+  @apply transition-colors hover:bg-white/[0.03];
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
